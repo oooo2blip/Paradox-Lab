@@ -4,6 +4,13 @@ const { authenticateToken, optionalAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
+const isExperimentExpired = (experiment) => {
+  if (!experiment.end_time) return false;
+  const endTime = new Date(experiment.end_time);
+  const now = new Date();
+  return now > endTime;
+};
+
 router.post('/', authenticateToken, async (req, res) => {
   try {
     const { title, description, options, is_anonymous, show_real_time, duration_hours } = req.body;
@@ -70,6 +77,8 @@ router.get('/', optionalAuth, async (req, res) => {
     `, [parseInt(limit), offset]);
 
     for (const exp of experiments) {
+      exp.is_expired = isExperimentExpired(exp);
+
       exp.options = await db.all(`
         SELECT id, option_text, option_index
         FROM options
@@ -132,6 +141,8 @@ router.get('/:id', optionalAuth, async (req, res) => {
       });
     }
 
+    experiment.is_expired = isExperimentExpired(experiment);
+
     experiment.options = await db.all(`
       SELECT id, option_text, option_index
       FROM options
@@ -177,6 +188,14 @@ router.post('/:id/vote', authenticateToken, async (req, res) => {
       return res.status(404).json({
         code: 404,
         message: '实验不存在',
+        data: null
+      });
+    }
+
+    if (isExperimentExpired(experiment)) {
+      return res.status(400).json({
+        code: 400,
+        message: '实验已结束，无法参与',
         data: null
       });
     }

@@ -28,8 +28,23 @@
               <span>{{ formatDate(experiment.created_at) }}</span>
             </div>
           </div>
-          <div v-if="experiment.user_voted" class="ml-4">
-            <span class="inline-block px-3 py-1 bg-primary-500/20 text-primary-400 text-sm rounded-full">
+          <div class="ml-4 flex flex-col items-end gap-2">
+            <span 
+              v-if="experiment.is_expired"
+              class="inline-block px-3 py-1 bg-gray-600/30 text-gray-400 text-sm rounded-full"
+            >
+              已结束
+            </span>
+            <span 
+              v-else
+              class="inline-block px-3 py-1 bg-green-500/20 text-green-400 text-sm rounded-full"
+            >
+              进行中
+            </span>
+            <span 
+              v-if="experiment.user_voted"
+              class="inline-block px-3 py-1 bg-primary-500/20 text-primary-400 text-sm rounded-full"
+            >
               已参与
             </span>
           </div>

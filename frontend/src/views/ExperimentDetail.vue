@@ -18,8 +18,23 @@
             <span>{{ formatDate(experiment.created_at) }}</span>
           </div>
         </div>
-        <div v-if="experiment.user_voted">
-          <span class="inline-block px-3 py-1 bg-primary-500/20 text-primary-400 text-sm rounded-full">
+        <div class="flex flex-col items-end gap-2">
+          <span 
+            v-if="experiment.is_expired"
+            class="inline-block px-3 py-1 bg-gray-600/30 text-gray-400 text-sm rounded-full"
+          >
+            已结束
+          </span>
+          <span 
+            v-else
+            class="inline-block px-3 py-1 bg-green-500/20 text-green-400 text-sm rounded-full"
+          >
+            进行中
+          </span>
+          <span 
+            v-if="experiment.user_voted"
+            class="inline-block px-3 py-1 bg-primary-500/20 text-primary-400 text-sm rounded-full"
+          >
             已参与
           </span>
         </div>
@@ -27,7 +42,7 @@
       
       <p class="text-gray-300 mb-6">{{ experiment.description }}</p>
 
-      <div v-if="!experiment.user_voted" class="space-y-3">
+      <div v-if="!experiment.user_voted && !experiment.is_expired" class="space-y-3">
         <h3 class="text-lg font-semibold mb-3">选择你的答案</h3>
         <div 
           v-for="option in experiment.options" 
@@ -37,6 +52,23 @@
         >
           <span class="text-lg mr-4 text-gray-400">{{ String.fromCharCode(65 + option.option_index) }}.</span>
           <span class="text-white">{{ option.option_text }}</span>
+        </div>
+      </div>
+
+      <div v-if="!experiment.user_voted && experiment.is_expired" class="space-y-3">
+        <div class="p-4 bg-gray-600/20 border border-gray-600 rounded-lg text-center">
+          <p class="text-gray-400">该实验已结束，无法参与投票</p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-lg font-semibold mb-3 text-gray-400">实验选项（已结束）</h3>
+          <div 
+            v-for="option in experiment.options" 
+            :key="option.id"
+            class="flex items-center p-4 bg-dark-700/50 rounded-lg border border-dark-600 opacity-60"
+          >
+            <span class="text-lg mr-4 text-gray-500">{{ String.fromCharCode(65 + option.option_index) }}.</span>
+            <span class="text-gray-400">{{ option.option_text }}</span>
+          </div>
         </div>
       </div>
 

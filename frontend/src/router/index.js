@@ -32,6 +32,12 @@ const routes = [
     path: '/rankings',
     name: 'Rankings',
     component: () => import('@/views/Rankings.vue')
+  },
+  {
+    path: '/history',
+    name: 'History',
+    component: () => import('@/views/History.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 
