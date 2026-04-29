@@ -29,6 +29,13 @@
               >
                 创建实验
               </router-link>
+              <router-link 
+                to="/history" 
+                class="text-gray-300 hover:text-white transition-colors"
+                active-class="text-primary-500"
+              >
+                我的历史
+              </router-link>
               <div class="flex items-center gap-3">
                 <span class="text-gray-300">{{ userStore.userInfo?.username }}</span>
                 <button 
